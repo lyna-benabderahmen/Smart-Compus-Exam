@@ -2,7 +2,14 @@
 
 Lyna Ben Abderahmen | SOA & Microservices
 
-The corrected application files are in `SmartCampus_Codespaces/`. The submission archive is `BenAbderahmen_Lyna_SmartCampus.zip`. It contains the corrected configuration files, an English PDF report and terminal screenshots.
+The completed lab includes the following deliverables.
+
+- [English report with answers, commands and screenshots](docs/SmartCampus_Report.pdf)
+- [Corrected application and configuration files](SmartCampus_Codespaces/)
+- [Terminal screenshots](docs/screenshots/)
+- [Submission ZIP](BenAbderahmen_Lyna_SmartCampus.zip)
+
+The original preparation ZIP and ticket_service.gz image archive are also included at the repository root.
 
 ## Prepare a fresh Codespace
 
@@ -20,7 +27,7 @@ Wait for READY FOR EXAM. The existing lab Codespace has already completed prepar
 
 ## Run the corrected lab
 
-After setup, copy the corrected Dockerfile, compose.yaml and k8s manifests from the separate submission archive into SmartCampus_Codespaces. The commands below start in `SmartCampus_Codespaces/`. Open another terminal for HTTP requests when a port-forward is running. Use the existing kind cluster named `exam` with its namespace, database, ConfigMap, Secret and gateway created by setup.
+The corrected Dockerfile, compose.yaml and k8s manifests are already included in SmartCampus_Codespaces. The commands below start in `SmartCampus_Codespaces/`. Open another terminal for HTTP requests when a port-forward is running. Use the existing kind cluster named `exam` with its namespace, database, ConfigMap, Secret and gateway created by setup.
 
 Set `POSTGRES_PASSWORD` in a local `.env` using `.env.example` as a template. Keep the local `.env` excluded from Git and the submission. The supplied `.gitignore` handles this.
 
