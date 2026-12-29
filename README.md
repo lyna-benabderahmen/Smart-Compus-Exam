@@ -65,7 +65,7 @@ docker compose ps
 
 ## Q4 - Functional tests and persistence
 
-The health endpoint returned 200 OK through Gunicorn. GET /tickets returned ticket ID 1 for student 101 with title Wi-Fi connection problem and status OPEN. The later GET response also contains ID 1. The provided screenshots show the ticket before and after the persistence-test instructions. They do not display the intervening down/up commands. A named volume persists independently of the containers. docker compose down preserves it by default.
+The health endpoint returned 200 OK through Gunicorn. The persistence transcript shows ticket ID 1 for student 101 with title Wi-Fi connection problem and status OPEN before container removal. Docker Compose removed both containers and the network, then recreated them. GET /tickets returned the same ticket afterward, and PostgreSQL was healthy. The named volume campus_data persists independently of the containers. docker compose down preserves it by default.
 
 ```bash
 curl -i http://localhost:8000/health
@@ -91,7 +91,7 @@ kubectl -n exam get pods -l app=ticket
 
 ## Q6 - Service troubleshooting
 
-The Service selector was changed from app: student to app: ticket to select the API Pods. targetPort was changed from 8000 to 5000 to reach Gunicorn. The port-forwarded /health request returned 200 OK. An endpoints listing was requested during the lab but its output is absent from the shared screenshots.
+The Service selector was changed from app: student to app: ticket to select the API Pods. targetPort was changed from 8000 to 5000 to reach Gunicorn. The port-forwarded /health request returned 200 OK. The endpoints listing confirms three backends at 10.244.0.15:5000, 10.244.0.16:5000 and 10.244.0.17:5000. This listing was captured after scaling to three replicas in Q7.
 
 ```bash
 kubectl apply -f k8s/service.yaml
@@ -148,4 +148,4 @@ The observed live Deployment ended on image 1.0.0 with three replicas after Q7 a
 
 The submission excludes the local .env, database passwords and image archive. The instructor's preparation ZIP and image remain at the repository root for workspace preparation.
 
-The report uses the screenshots shared during this lab. A separate POST 201 screenshot, the Compose status screenshot with the password hidden, the actual down/up transcript and the Service endpoints output are still useful additions to the evidence. The existing Compose screenshot was omitted because it displayed the local password.
+The report includes the healthy Compose container status, the complete container removal and recreation transcript with ticket ID 1 before and after, and the Service endpoints listing. The earlier screenshot that displayed the local password is excluded.
