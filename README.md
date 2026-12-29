@@ -6,7 +6,7 @@ Open this repository in GitHub Codespaces and run these commands from the reposi
 
 ```bash
 unzip SMARTCOMPUSEPREPARARTION.zip
-cp ticket_service.gz SmartCampus_Codespaces/ticket-service-v2.tar.gz
+mv ticket_service.gz SmartCampus_Codespaces/ticket-service-v2.tar.gz
 cd SmartCampus_Codespaces
 bash setup.sh
 ```
